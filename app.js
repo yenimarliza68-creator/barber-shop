@@ -101,6 +101,26 @@ function requireSupabase(errorElement) {
   return false;
 }
 
+async function initHomePage() {
+  const priceList = document.getElementById("home-service-prices");
+  if (!priceList) return;
+  if (!supabase) {
+    priceList.innerHTML = '<p class="py-4 text-sm text-amber-800">Daftar harga belum tersedia. Lengkapi konfigurasi Supabase untuk memuat harga terbaru.</p>';
+    return;
+  }
+  try {
+    const { data, error } = await supabase.from("services")
+      .select("name,price").eq("active", true).order("name");
+    if (error) throw error;
+    priceList.innerHTML = (data || []).map((service) =>
+      `<div class="flex items-center justify-between gap-4 py-3"><span class="text-sm font-medium text-slate-700">${escapeHtml(service.name)}</span><strong class="whitespace-nowrap text-sm text-amber-800">${escapeHtml(formatRupiah(service.price))}</strong></div>`
+    ).join("") || '<p class="py-4 text-sm text-slate-500">Belum ada layanan yang tersedia.</p>';
+  } catch (error) {
+    console.error("Gagal memuat harga pada beranda.", error);
+    priceList.innerHTML = '<p class="py-4 text-sm text-red-700">Daftar harga gagal dimuat. Silakan coba lagi nanti.</p>';
+  }
+}
+
 function toWhatsAppNumber(value) {
   const digits = String(value || "").replace(/\D/g, "");
   if (!digits) return "";
@@ -910,5 +930,6 @@ function initAdminPage() {
   window.addEventListener("beforeunload", () => channels.forEach((channel) => supabase.removeChannel(channel)));
 }
 
+if (document.body.dataset.page === "home") initHomePage();
 if (document.body.dataset.page === "customer") initCustomerPage();
 if (document.body.dataset.page === "admin") initAdminPage();

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Booking | Pangkas Klasik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "DM Sans", sans-serif; }
+    h1, h2, h3, .display { font-family: "Playfair Display", Georgia, serif; }
+    html { scroll-behavior: smooth; }
+    .form-control { width: 100%; border: 1px solid #cbd5e1; border-radius: .75rem; background: #fff; padding: .8rem 1rem; color: #1e293b; outline: none; }
+    .form-control:focus { border-color: #f59e0b; box-shadow: 0 0 0 2px rgb(245 158 11 / 20%); }
+    .form-control:disabled { cursor: not-allowed; opacity: .5; }
+    .form-control::placeholder { color: #94a3b8; }
+    .slot-option:disabled + label { cursor: not-allowed; color: #94a3b8; background: #e2e8f0; text-decoration: line-through; }
+    dialog::backdrop { background: rgb(15 23 42 / 70%); backdrop-filter: blur(4px); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800" data-page="customer">
+  <nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-900 text-white shadow-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+      <a href="index.html" class="flex items-center gap-2 text-lg font-bold tracking-wider text-amber-400" aria-label="Kembali ke beranda Pangkas Klasik">
+        <span aria-hidden="true">✂</span> PANGKAS KLASIK
+      </a>
+      <div class="hidden items-center gap-6 text-sm font-medium md:flex">
+        <a href="index.html" class="transition hover:text-amber-400">Beranda</a>
+        <a href="#layanan" class="transition hover:text-amber-400">Layanan &amp; Harga</a>
+        <a href="#lokasi" class="transition hover:text-amber-400">Jam Buka</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="admin.html" class="hidden rounded-lg border border-slate-600 px-3 py-2 text-sm font-medium transition hover:border-amber-400 hover:text-amber-400 sm:inline-flex">Panel Admin</a>
+        <a href="#booking" class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-amber-400">Pesan Jadwal</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="border-t border-slate-800 bg-slate-900 px-4 py-12 text-center text-white sm:py-16">
+    <div class="mx-auto max-w-3xl">
+      <a href="index.html" class="inline-flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-amber-400 hover:text-amber-300"><span aria-hidden="true">←</span> Kembali ke Beranda</a>
+      <p class="mt-8 text-xs font-bold uppercase tracking-[.25em] text-amber-400">Reservasi Pangkas Klasik</p>
+      <h1 class="display mt-3 text-4xl font-semibold sm:text-5xl">Pilih waktu terbaik Anda</h1>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">Pilih layanan, barber, serta slot yang tersedia. Booking Anda tersimpan aman di sistem.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="booking" class="scroll-mt-24 bg-slate-100 px-4 py-10 sm:py-14">
+      <div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="mb-7">
+            <p class="text-xs font-bold uppercase tracking-[.25em] text-amber-600">Reservasi</p>
+            <h2 class="mt-1 text-3xl font-bold text-slate-900">Booking Jadwal</h2>
+            <p class="mt-2 text-sm text-slate-600">Pilih layanan, barber, dan jadwal agar tidak perlu menunggu lama di lokasi.</p>
+          </div>
+          <form id="booking-form" class="space-y-5">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block text-sm font-medium text-slate-700 sm:col-span-2">Nama pelanggan
+                <input class="form-control mt-2" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Contoh: Budi" required>
+              </label>
+              <label class="block text-sm font-medium text-slate-700">Nomor WhatsApp
+                <input class="form-control mt-2" name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+              </label>
+              <label class="block text-sm font-medium text-slate-700">Pilih layanan
+                <select class="form-control mt-2" name="service" required>
+                  <option value="" disabled selected>Pilih layanan</option>
+                </select>
+              </label>
+              <label class="block text-sm font-medium text-slate-700">Kapster / barber
+                <select class="form-control mt-2" id="booking-barber" name="barber" required>
+                  <option value="" disabled selected>Pilih barber</option>
+                </select>
+              </label>
+              <label class="block text-sm font-medium text-slate-700">Tanggal
+                <input class="form-control mt-2" id="booking-date" name="date" type="date" required>
+              </label>
+            </div>
+
+            <fieldset>
+              <legend class="mb-3 text-sm font-medium text-slate-700">Pilihan slot jam <span class="text-slate-500">(10.00–21.00)</span></legend>
+              <p id="slot-hint" class="mb-3 text-sm text-slate-500">Pilih tanggal dan barber untuk melihat slot yang tersedia.</p>
+              <div id="booking-slots" class="grid grid-cols-3 gap-2 sm:grid-cols-4" aria-live="polite"></div>
+            </fieldset>
+            <p id="booking-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
+            <button class="w-full rounded-xl bg-amber-500 px-5 py-3.5 font-bold text-slate-900 transition hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2" type="submit">Booking Sekarang <span aria-hidden="true">→</span></button>
+            <div id="service-prices" class="hidden" aria-hidden="true"></div>
+            <p class="text-center text-xs text-slate-500">Slot yang sudah dipesan tidak dapat dipilih kembali.</p>
+          </form>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-md sm:p-8">
+          <div class="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[.25em] text-amber-600">Antrean</p>
+              <h2 class="mt-1 text-3xl font-bold text-slate-900">Antrian Hari Ini</h2>
+            </div>
+            <span id="queue-date-label" class="whitespace-nowrap rounded-full border border-slate-300 px-3 py-1.5 text-xs text-slate-600"></span>
+          </div>
+          <div id="customer-queue" class="space-y-3" aria-live="polite"></div>
+          <p class="mt-5 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">Status antrian diperbarui otomatis saat kasir mengubah progres layanan.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="cek-status" class="scroll-mt-24 mx-auto max-w-6xl px-4 py-10 sm:py-14">
+      <div class="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.25em] text-amber-600">Cek booking</p>
+          <h2 class="mt-1 text-2xl font-bold text-slate-900">Cek Status Antrian Saya</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Cari dengan kode antrian atau nomor WhatsApp yang digunakan saat booking.</p>
+          <form id="status-lookup-form" class="mt-5 space-y-3">
+            <label class="sr-only" for="status-lookup">Kode antrian atau nomor WhatsApp</label>
+            <input id="status-lookup" class="form-control" type="text" minlength="3" maxlength="30" autocomplete="off" placeholder="Contoh: A-01 atau 0812xxxx" required>
+            <button class="w-full rounded-xl border border-amber-500 px-5 py-3 font-bold text-amber-700 transition hover:bg-amber-500 hover:text-slate-900 sm:w-auto" type="submit">Cek status</button>
+          </form>
+          <p id="status-lookup-error" class="mt-3 hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
+        </div>
+        <div id="status-lookup-result" class="space-y-3" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="layanan" class="scroll-mt-24 bg-slate-100 px-4 py-10 sm:py-14">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-8 text-center">
+          <p class="text-xs font-bold uppercase tracking-[.25em] text-amber-600">Layanan</p>
+          <h2 class="mt-1 text-3xl font-bold text-slate-900">Daftar Layanan &amp; Harga</h2>
+          <p class="mt-2 text-slate-600">Pilih paket perawatan rambut sesuai kebutuhan Anda.</p>
+        </div>
+        <div id="service-prices-list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
+          <p class="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500 sm:col-span-2 lg:col-span-4">Memuat daftar layanan…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lokasi" class="scroll-mt-24 px-4 py-10 sm:py-14">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-[.25em] text-amber-600">Kunjungi kami</p>
+          <h2 class="mt-1 text-3xl font-bold text-slate-900">Jam Buka &amp; Lokasi</h2>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <iframe id="barber-map" class="h-72 w-full border-0 sm:h-80" title="Lokasi Pangkas Rambut Klasik di Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=barbershop%20Indonesia&amp;output=embed"></iframe>
+            <div class="p-5">
+              <h3 class="text-xl font-bold text-slate-900">Lokasi</h3>
+              <p class="mt-2 text-sm text-slate-600">Perbarui alamat dan tautan Maps di config.js agar pelanggan menemukan lokasi yang tepat.</p>
+            </div>
+          </div>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-xl font-bold text-slate-900">Jam Operasional</h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-600">
+              <li class="flex justify-between gap-3"><span>Senin – Minggu</span><span class="font-semibold text-slate-900">10.00 – 22.00 WIB</span></li>
+              <li class="border-t border-slate-200 pt-3 text-xs text-slate-500">Slot booking terakhir tersedia pukul 21.00.</li>
+            </ul>
+            <a href="#booking" class="mt-6 inline-flex rounded-lg bg-amber-500 px-5 py-3 font-bold text-slate-900 transition hover:bg-amber-400">Pesan Jadwal</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 px-4 py-8 text-center text-slate-300">
+    <a href="index.html" class="text-lg font-bold text-white">Pangkas Rambut Klasik</a>
+    <p class="mt-2 text-sm">Barbershop lokal terpercaya · Buka setiap hari 10.00–22.00 WIB</p>
+    <p class="pt-4 text-xs text-slate-500">&copy; <span id="current-year"></span> Pangkas Rambut Klasik. Dibuat untuk penampilan terbaik Anda.</p>
+  </footer>
+
+  <dialog id="ticket-modal" class="w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl">
+    <div id="ticket-content" class="p-6 sm:p-8"></div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
